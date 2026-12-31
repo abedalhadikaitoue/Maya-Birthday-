@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Maya Birthday ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #fff0f5);
+    font-family: Georgia, serif;
+    color: #793b53;
+}
+
+h1 {
+    text-align: center;
+    padding: 25px 10px 0;
+    font-size: 35px;
+}
+
+.subtitle {
+    text-align: center;
+    font-style: italic;
+}
+
+.gallery {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border: 7px solid white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #b97890;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 20, 35, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.letter {
+    background: #fffaf5;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px #321424;
+    position: relative;
+    line-height: 1.8;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    text-align: center;
+    color: #bd5278;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #793b53;
+    cursor: pointer;
+}
+
+.open-letter {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #bd5278;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#photo-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#photo-viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gallery img {
+        height: 170px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>My Maya Birthday ❤️</h1>
+<p class="subtitle">A little place made with love.</p>
+
+<div class="gallery">
+
+    <img src="photos/IMG_4177.jpeg"
+         alt="Photo 1" onclick="showPhoto(this.src)">
+
+    <img src="photos/IMG_4178.jpeg"
+         alt="Photo 2" onclick="showPhoto(this.src)">
+
+    <img src="photos/IMG_4179.jpeg"
+         alt="Photo 3" onclick="showPhoto(this.src)">
+
+    <img src="photos/IMG_4181.jpeg"
+         alt="Photo 4" onclick="showPhoto(this.src)">
+
+</div>
+
+<button class="open-letter" onclick="openLetter()">
+    💌 Open the birthday letter
+</button>
+
+<div class="letter-overlay" id="letter-popup">
+    <div class="letter">
+        <button class="close" onclick="closeLetter()">×</button>
+
+        <h2>Dear Maya ❤️</h2>
+
+        <p>
+            Happy Birthday, Maya!
+        </p>
+
+        <p>
+            Today is a special day, and I wanted to
+            create something special just for you.
+            Every picture holds a memory, and every
+            memory is worth keeping.
+        </p>
+
+        <p>
+            I hope your birthday is filled with
+            happiness, beautiful moments and
+            everything your heart wishes for.
+        </p>
+
+        <p>
+            With love ❤️
+        </p>
+    </div>
+</div>
+
+<div id="photo-viewer" onclick="this.style.display='none'">
+    <img id="large-photo" src="" alt="Enlarged memory">
+</div>
+
+<script>
+function closeLetter() {
+    document.getElementById("letter-popup").style.display = "none";
+}
+
+function openLetter() {
+    document.getElementById("letter-popup").style.display = "flex";
+}
+
+function showPhoto(source) {
+    document.getElementById("large-photo").src = source;
+    document.getElementById("photo-viewer").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
